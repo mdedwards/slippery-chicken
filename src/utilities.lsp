@@ -17,7 +17,7 @@
 ;;;
 ;;; Creation date:    June 24th 2002
 ;;;
-;;; $$ Last modified:  12:18:40 Fri Aug 21 2026 CEST
+;;; $$ Last modified:  11:43:32 Wed Dec 16 2026 CET
 ;;;
 ;;; ****
 ;;; Licence:          Copyright (c) 2010 Michael Edwards
@@ -4826,7 +4826,7 @@ WARNING:
     (setq file (escape-spaces file)))
   #-(or darwin linux)
   (warn "utilities::system-open-file: Can't open ~a on your system. Sorry."
-           file)
+        file)
   #+(or darwin linux)
   ;; MDE Wed Jun 30 16:08:47 2021, Heidhausen -- Following conversion code
   ;; courtesy of Leon Focker 
@@ -4838,8 +4838,7 @@ WARNING:
     #+linux
     (shell "/usr/bin/epstopdf" file)
     #+darwin
-    (let* ((ps2pdf "/usr/local/bin/ps2pdf")
-           (epstopdf "/Library/TeX/texbin/epstopdf")
+    (let* ((ps2pdf (get-sc-config 'ps2pdf-command))
            (pdf (concatenate 'string (path-minus-extension file) ".pdf")))
       (cond ((probe-file ps2pdf) (shell ps2pdf file pdf))
             ((probe-file epstopdf) (shell epstopdf file "-o" pdf))
@@ -4850,8 +4849,8 @@ WARNING:
   #+linux
   (let ((xdg "/usr/bin/xdg-open"))
     (if (probe-file xdg)
-        (shell xdg file)
-        (warn "utilities::system-open-file: Can't open without ~a" xdg))))
+      (shell xdg file)
+      (warn "utilities::system-open-file: Can't open without ~a" xdg))))
   
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; MDE Sat Jun  1 11:21:10 2013 -- get a file name from a piece title by

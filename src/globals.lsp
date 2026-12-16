@@ -20,7 +20,7 @@
 ;;;
 ;;; Creation date:    30th May 2013
 ;;;
-;;; $$ Last modified:  16:20:27 Sat Jan 31 2026 CET
+;;; $$ Last modified:  11:41:33 Wed Dec 16 2026 CET
 ;;;
 ;;; SVN ID: $Id: sclist.lsp 963 2010-04-08 20:58:32Z medward2 $
 ;;;
@@ -217,6 +217,9 @@
        ;; render a sound file from a given orchestra and a score generated via
        ;; write-csound-score.
        (csound-command nil)
+       ;; MDE Wed Dec 16 11:32:09 2026, Heidhausen -- to convert .eps files to
+       ;; pdf 
+       (ps2pdf-command nil)
        (ignore-force-rest-bar nil)
        ;; LF 2025-06-18 - can this be removed?
        (path-to-ppcre nil)))))
@@ -241,7 +244,7 @@
     (diapason (set-diapason value))
     ;; LF 2025-06-18 - probe these files, else set them to nil. This way we
     ;; don't have to probe these later
-    ((ffprobe-command csound-command lilypond-command)
+    ((ffprobe-command csound-command lilypond-command ps2pdf)
      (unless (probe-file value)
        (warn "set-sc-config: Could not find ~a at \"~a\" so setting to nil. ~
               ~%This means that the respective functionality will not work. ~
@@ -277,21 +280,28 @@
 
 ;; The default should work if you have the Lilypond app in your Applications
 ;; folder on OSX. "/Applications/LilyPond.app/Contents/Resources/bin/lilypond")
-(set-sc-config 'lilypond-command "/usr/local/bin/lilypond")
+;; MDE Wed Dec 16 11:40:14 2026, Heidhausen -- as a lot of people use brew on
+;; Macos to install software, point to /opt/homebrew/bin instead of /usr/local
+(set-sc-config 'lilypond-command "/opt/homebrew/bin/lilypond")
 #+linux
 (set-sc-config 'lilypond-command "/usr/bin/lilypond")
 
 ;; The default for Windows should work when ffprobe is installed with the
 ;; choco package manager.
-(set-sc-config 'ffprobe-command "/usr/local/bin/ffprobe")
+(set-sc-config 'ffprobe-command "/opt/homebrew/bin/ffprobe")
 #+linux
 (set-sc-config 'ffprobe-command "/usr/bin/ffprobe")
 #+(or win32 win64)
 (set-sc-config 'ffprobe-command "C:\\ProgramData\\chocolatey\\bin\\ffprobe.exe")
 
-(set-sc-config 'csound-command "/usr/local/bin/csound")
+(set-sc-config 'csound-command "/opt/homebrew/bin/csound")
 #+linux
 (set-sc-config 'csound-command "/usr/bin/csound")
+
+(set-sc-config 'ps2pdf-command "/opt/homebrew/bin/ps2pdf")
+#+linux
+(set-sc-config 'ps2pdf-command "/usr/bin/epstopdf")
+
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; EOF globals.lsp

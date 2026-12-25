@@ -17,7 +17,7 @@
 ;;;
 ;;; Creation date:    7th December 2011 (Edinburgh)
 ;;;
-;;; $$ Last modified:  17:26:44 Fri Jul 10 2026 CEST
+;;; $$ Last modified:  13:01:51 Fri Dec 25 2026 CET
 ;;;
 ;;; ****
 ;;; Licence:          Copyright (c) 2010 Michael Edwards
@@ -18681,7 +18681,10 @@ est)")))
                 :src-width 5
                 :play nil :header-type clm::mus-riff)
       ;; (not (sleep 1))
-      (file-write-ok "/tmp/mini-1-vn-vc-audio-1-seq1-3.wav" 6000000)
+      ;; MDE Fri Dec 25 12:53:07 2026, Heidhausen -- reducing expected file
+      ;; sizes because if running clm-play without nrev, then there is no extra
+      ;; silence at the end produced by the reverb :decay-time 
+      (file-write-ok "/tmp/mini-1-vn-vc-audio-1-seq1-3.wav" 4000000)
       ;; MDE Thu Mar 6 10:54:54 2014 -- make sure do-src works with numbers and
       ;; note-name symbols
       (probe-delete "/tmp/mini-1-vn-vc-audio-1-seq1-3.wav")
@@ -18689,13 +18692,13 @@ est)")))
                 :src-width 5 :do-src 100
                 :play nil :header-type clm::mus-riff)
       ;; (not (sleep 1))
-      (file-write-ok "/tmp/mini-1-vn-vc-audio-1-seq1-3.wav" 6000000)
+      (file-write-ok "/tmp/mini-1-vn-vc-audio-1-seq1-3.wav" 4000000)
       (probe-delete "/tmp/mini-1-vn-vc-audio-1-seq1-3.wav")
       (clm-play mini 1 nil 'audio-1 :num-sections 3 :check-overwrite nil
                 :src-width 5 :do-src 'c3
                 :play nil :header-type clm::mus-riff)
       ;; (not (sleep 1))
-      (file-write-ok "/tmp/mini-1-vn-vc-audio-1-seq1-3.wav" 6000000)
+      (file-write-ok "/tmp/mini-1-vn-vc-audio-1-seq1-3.wav" 4000000)
       (probe-delete "/tmp/mini-1-vn-vc-audio-1-seq1-3.wav")
       ;; DJR Thu 22 Aug 2019 15:17:56 BST
       ;; test decay-time arg
@@ -18703,14 +18706,14 @@ est)")))
                 :do-src nil
                 :decay-time 10
                 :play nil :header-type clm::mus-riff)
-      (file-write-ok "/tmp/mini-1-vn-audio-1-seq1-3.wav" 6000000)
+      (file-write-ok "/tmp/mini-1-vn-audio-1-seq1-3.wav" 4000000)
       (probe-delete "/tmp/mini-1-vn-audio-1-seq1-3.wav")
       ;; and should work with nil
       (clm-play mini 1 'vn 'audio-1 :num-sections 2 :check-overwrite nil
                 :do-src nil
                 :play nil :header-type clm::mus-riff)
       ;;(not (sleep 1))
-      (file-write-ok "/tmp/mini-1-vn-audio-1-seq1-3.wav" 5000000)
+      (file-write-ok "/tmp/mini-1-vn-audio-1-seq1-3.wav" 4000000)
       (probe-delete "/tmp/mini-1-vn-audio-1-seq1-3.wav")
       ;; LMF Wed 21 Jul 2021
       ;; envelope argument for duration-scaler
@@ -18718,14 +18721,14 @@ est)")))
                 :duration-scaler '(0 .1  100 2)
                 :do-src nil
                 :play nil :header-type clm::mus-riff)
-      (file-write-ok "/tmp/mini-1-vn-audio-1-seq1-3.wav" 5000000)
+      (file-write-ok "/tmp/mini-1-vn-audio-1-seq1-3.wav" 4000000)
       (probe-delete "/tmp/mini-1-vn-audio-1-seq1-3.wav")
       ;; and for src src-scaler
       (clm-play mini 1 'vn 'audio-1 :num-sections 2 :check-overwrite nil
                 :src-scaler '(0 .5  100 2) :src-width 5
                 :play nil :header-type clm::mus-riff)
       ;;(not (sleep 1))
-      (file-write-ok "/tmp/mini-1-vn-audio-1-seq1-3.wav" 5000000))))
+      (file-write-ok "/tmp/mini-1-vn-audio-1-seq1-3.wav" 4000000))))
 
 ;;; MDE Wed Feb 24 20:07:17 2016
 #+clm
@@ -18762,7 +18765,7 @@ est)")))
                                     :src-width 5
                                     :play nil :header-type clm::mus-riff)
       ;; (not (sleep 1))
-      (file-write-ok "/tmp/mini-1-vn-vc-audio-1-seq1-3.wav" 2500000)
+      (file-write-ok "/tmp/mini-1-vn-vc-audio-1-seq1-3.wav" 1900000)
       ;; MDE Thu Mar 6 10:54:54 2014 -- make sure do-src works with numbers and
       ;; note-name symbols
       (probe-delete "/tmp/mini-1-vn-vc-audio-1-seq1-3.wav")
@@ -18777,20 +18780,20 @@ est)")))
                              (random 90))
                 :play nil :header-type clm::mus-riff)
       ;; (not (sleep 1))
-      (file-write-ok "/tmp/mini-1-vn-vc-audio-1-seq1-3.wav" 2500000)
+      (file-write-ok "/tmp/mini-1-vn-vc-audio-1-seq1-3.wav" 1900000)
       (probe-delete "/tmp/mini-1-vn-vc-audio-1-seq1-3.wav")
       (clm-play mini 1 nil 'audio-1 :num-sections 3 :check-overwrite nil
                 :src-width 5 :do-src 'c3 :pan-min-max '(30 60)
                 :play nil :header-type clm::mus-riff)
       ;; (not (sleep 1))
-      (file-write-ok "/tmp/mini-1-vn-vc-audio-1-seq1-3.wav" 2500000)
+      (file-write-ok "/tmp/mini-1-vn-vc-audio-1-seq1-3.wav" 1900000)
       (probe-delete "/tmp/mini-1-vn-vc-audio-1-seq1-3.wav")
       ;; and should work with nil
       (clm-play mini 1 'vn 'audio-1 :num-sections 2 :check-overwrite nil
                 :do-src nil
                 :play nil :header-type clm::mus-riff)
       ;;(not (sleep 1))
-      (file-write-ok "/tmp/mini-1-vn-audio-1-seq1-3.wav" 2500000))))
+      (file-write-ok "/tmp/mini-1-vn-audio-1-seq1-3.wav" 1900000))))
 
 
 ;;; MDE Tue Apr 17 11:55:59 2012
@@ -18864,12 +18867,12 @@ est)")))
       ;; it would be best to verify these by eye and ear.  the pitch
       ;; synchronous files should match the score
       #+cmn (file-write-ok "/tmp/mini.eps" 30000)
-      (file-write-ok "/tmp/mini-1-vn-sines-to-sines2-seq1-3-psync.wav" 2000000)
-      (file-write-ok "/tmp/mini-1-vn-vc-sines-seq1-3.wav" 2000000)
+      (file-write-ok "/tmp/mini-1-vn-sines-to-sines2-seq1-3-psync.wav" 1400000)
+      (file-write-ok "/tmp/mini-1-vn-vc-sines-seq1-3.wav" 1400000)
       (file-write-ok "/tmp/mini-1-vn-vc-sines-to-sines2-seq1-3-psync.wav"
-                     2000000)
-      (file-write-ok "/tmp/sine1mini-1-vn-vc-seq1-3.wav" 2000000)
-      (file-write-ok "/tmp/sine2mini-2-vn-vc-seq1-3.wav" 2000000))))
+                     1400000)
+      (file-write-ok "/tmp/sine1mini-1-vn-vc-seq1-3.wav" 1400000)
+      (file-write-ok "/tmp/sine2mini-2-vn-vc-seq1-3.wav" 1400000))))
 
 ;;;  MDE Sat Jun  2 12:52:38 2012 
 #+clm
